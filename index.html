@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gazipur Restaurant</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            margin: 0; 
+            padding: 0; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            min-height: 100vh; 
+        }
+        .card { 
+            background: white; 
+            padding: 40px 30px; 
+            border-radius: 20px; 
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15); 
+            text-align: center; 
+            max-width: 450px; 
+            width: 90%; 
+            display: none; /* Hidden by default */
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        .card.active {
+            display: block; /* Show only the active card */
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        h1 { 
+            color: #e67e22; 
+            margin-bottom: 5px; 
+            font-size: 32px;
+            letter-spacing: 1px;
+        }
+        h2 { 
+            color: #2c3e50; 
+            margin-top: 10px; 
+            font-size: 24px;
+        }
+        p {
+            color: #555;
+            line-height: 1.6;
+            font-size: 15px;
+        }
+        .restaurant-info {
+            text-align: left;
+            background: #fdf6ee;
+            padding: 15px;
+            border-left: 4px solid #e67e22;
+            border-radius: 4px;
+            margin: 20px 0;
+        }
+        .restaurant-info ul {
+            padding-left: 20px;
+            margin: 5px 0 0 0;
+        }
+        .restaurant-info li {
+            margin-bottom: 5px;
+            color: #34495e;
+        }
+        .price { 
+            font-size: 26px; 
+            color: #27ae60; 
+            font-weight: bold; 
+            margin: 20px 0; 
+            background: #ebf7ee;
+            padding: 10px;
+            border-radius: 10px;
+            display: inline-block;
+        }
+        .welcome-back { 
+            font-weight: bold; 
+            color: #2c3e50; 
+            margin-top: 25px; 
+            font-size: 18px; 
+        }
+        .btn-container { 
+            display: flex; 
+            justify-content: center; 
+            gap: 15px;
+            margin-top: 30px; 
+        }
+        .btn { 
+            background: #e67e22; 
+            color: white; 
+            padding: 12px 30px; 
+            text-decoration: none; 
+            border-radius: 25px; 
+            font-weight: bold; 
+            transition: 0.3s; 
+            border: none;
+            cursor: pointer;
+            font-size: 15px;
+        }
+        .btn:hover { 
+            background: #d35400; 
+            box-shadow: 0 5px 15px rgba(230,126,34,0.3);
+        }
+        .btn-prev { 
+            background: #95a5a6; 
+        }
+        .btn-prev:hover { 
+            background: #7f8c8d; 
+            box-shadow: 0 5px 15px rgba(149,165,166,0.3);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card active" id="page-1">
+        <h1>Gazipur Restaurant</h1>
+        <hr style="border: 1px solid #f1f1f1; margin-bottom: 20px;">
+        <h2>Welcome to Our Restaurant</h2>
+        <p>Experience the finest and most delicious dining in Gazipur. We offer a cozy atmosphere with top-notch premium hygiene and premium quality ingredients.</p>
+        
+        <div class="restaurant-info">
+            <strong>📍 Our Highlights:</strong>
+            <ul>
+                <li>100% Fresh & Halal Ingredients</li>
+                <li>Cozy Family Environment</li>
+                <li>Fast Home Delivery Service</li>
+                <li>Live Kitchen Experience</li>
+            </ul>
+        </div>
+        
+        <div class="btn-container">
+            <button class="btn" onclick="navigateTo(2)">View Menu &raquo;</button>
+        </div>
+    </div>
+
+    <div class="card" id="page-2">
+        <h1>Gazipur Restaurant</h1>
+        <hr style="border: 1px solid #f1f1f1; margin-bottom: 20px;">
+        <h2>Delicious Burger</h2>
+        <p>Juicy, flavorful, and freshly grilled meat patty stuffed with melting premium cheese and our secret signature sauce.</p>
+        <div class="price">120 TK</div>
+        <div class="btn-container">
+            <button class="btn btn-prev" onclick="navigateTo(1)">&laquo; Previous</button>
+            <button class="btn" onclick="navigateTo(3)">Next &raquo;</button>
+        </div>
+    </div>
+
+    <div class="card" id="page-3">
+        <h1>Gazipur Restaurant</h1>
+        <hr style="border: 1px solid #f1f1f1; margin-bottom: 20px;">
+        <h2>Cheesy Pizza (12")</h2>
+        <p>Loaded with layers of premium mozzarella cheese, fresh garden toppings, and perfectly baked Italian crust.</p>
+        <div class="price">220 TK</div>
+        <div class="btn-container">
+            <button class="btn btn-prev" onclick="navigateTo(2)">&laquo; Previous</button>
+            <button class="btn" onclick="navigateTo(4)">Next &raquo;</button>
+        </div>
+    </div>
+
+    <div class="card" id="page-4">
+        <h1>Gazipur Restaurant</h1>
+        <hr style="border: 1px solid #f1f1f1; margin-bottom: 20px;">
+        <h2>Steamed Momo (1 Plate)</h2>
+        <p>Soft, authentic steamed dumplings filled with perfectly seasoned minced meat, served with hot chili chutney.</p>
+        <div class="price">350 TK</div>
+        <div class="btn-container">
+            <button class="btn btn-prev" onclick="navigateTo(3)">&laquo; Previous</button>
+            <button class="btn" onclick="navigateTo(5)">Next &raquo;</button>
+        </div>
+    </div>
+
+    <div class="card" id="page-5">
+        <h1>Gazipur Restaurant</h1>
+        <hr style="border: 1px solid #f1f1f1; margin-bottom: 20px;">
+        <h2>Grill Chicken (Half)</h2>
+        <p>Smoky, tender, and juicy chicken marinated in traditional hot spices and perfectly grilled over charcoal.</p>
+        <div class="price">320 TK</div>
+        <div class="btn-container">
+            <button class="btn btn-prev" onclick="navigateTo(4)">&laquo; Previous</button>
+            <button class="btn" onclick="navigateTo(6)">Next &raquo;</button>
+        </div>
+    </div>
+
+    <div class="card" id="page-6">
+        <h1>Gazipur Restaurant</h1>
+        <hr style="border: 1px solid #f1f1f1; margin-bottom: 20px;">
+        <h2>Old Dhaka Style Teheri (Half)</h2>
+        <p>Aromatic chinigura rice cooked with authentic pure mustard oil and tender chunks of marinated beef.</p>
+        <div class="price">150 TK</div>
+        <div class="btn-container">
+            <button class="btn btn-prev" onclick="navigateTo(5)">&laquo; Previous</button>
+            <button class="btn" onclick="navigateTo(7)">Next &raquo;</button>
+        </div>
+    </div>
+
+    <div class="card" id="page-7">
+        <h1>Gazipur Restaurant</h1>
+        <hr style="border: 1px solid #f1f1f1; margin-bottom: 20px;">
+        <h2>Beef Bhuna Khichuri (Half)</h2>
+        <p>Rich, traditional roasted lentils and rice combination cooked with high-quality spices and rich beef gravy.</p>
+        <div class="price">330 TK</div>
+        <div class="btn-container">
+            <button class="btn btn-prev" onclick="navigateTo(6)">&laquo; Previous</button>
+            <button class="btn" onclick="navigateTo(8)">Next &raquo;</button>
+        </div>
+    </div>
+
+    <div class="card" id="page-8">
+        <h1>Gazipur Restaurant</h1>
+        <hr style="border: 1px solid #f1f1f1; margin-bottom: 20px;">
+        <h2>Thanks For Staying With Us!</h2>
+        <p>We truly appreciate your precious time. We hope you liked our special menu items and professional presentation.</p>
+        <p class="welcome-back">Please visit us again soon!</p>
+        <div class="btn-container">
+            <button class="btn btn-prev" onclick="navigateTo(7)">&laquo; Previous</button>
+            <button class="btn" onclick="navigateTo(1)">Back to Start</button>
+        </div>
+    </div>
+
+    <script>
+        // Smooth Page Navigation Logic
+        function navigateTo(pageNumber) {
+            // Hide all cards
+            const cards = document.querySelectorAll('.card');
+            cards.forEach(card => card.classList.remove('active'));
+            
+            // Show the specific target card
+            const targetCard = document.getElementById(`page-${pageNumber}`);
+            if(targetCard) {
+                targetCard.classList.add('active');
+            }
+        }
+    </script>
+</body>
+</html>
